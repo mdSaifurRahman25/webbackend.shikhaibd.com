@@ -1,20 +1,17 @@
-import "dotenv/config";
+import { env } from "./config/env.js";
 import app from "./app.js";
 import { connectDB } from "./config/db.js";
 
-const PORT = Number(process.env.PORT) || 5001;
-const MONGO_URI = process.env.MONGO_URI || "";
-
 const startServer = async (): Promise<void> => {
   try {
-    if (MONGO_URI) {
-      await connectDB(MONGO_URI);
+    if (env.MONGO_URI) {
+      await connectDB(env.MONGO_URI);
     } else {
-      console.warn("MONGO_URI empty — starting without DB (deploy/VPS pending)");
+      console.warn("MONGO_URI empty - starting without DB (deploy/VPS pending)");
     }
 
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
+    app.listen(env.PORT, () => {
+      console.log(`webbackend.shikhaibd.com running on http://localhost:${env.PORT}`);
     });
   } catch (error) {
     console.error("Failed to start server:", error);

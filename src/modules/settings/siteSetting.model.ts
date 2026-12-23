@@ -18,15 +18,15 @@ export interface ISiteSetting extends Document {
 const siteSettingSchema = new Schema<ISiteSetting>(
   {
     key: { type: String, required: true, unique: true, default: "global" },
-    siteName: { type: String, required: true, default: "Shikhai" },
+    siteName: { type: String, required: true, default: "ShikhaiBD" },
     logoUrl: { type: String, trim: true },
     defaultTitleBn: {
       type: String,
-      default: "Shikhai — বাংলাদেশের সেরা অনলাইন কোর্স ও কোচিং LMS সফটওয়্যার",
+      default: "ShikhaiBD — বাংলাদেশের সেরা অনলাইন কোর্স ও কোচিং LMS সফটওয়্যার",
     },
     defaultTitleEn: {
       type: String,
-      default: "Shikhai — Multi-Tenant LMS & Coaching Software in Bangladesh",
+      default: "ShikhaiBD — Multi-Tenant LMS & Coaching Software in Bangladesh",
     },
     defaultDescriptionBn: {
       type: String,

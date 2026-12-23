@@ -55,7 +55,7 @@ app.get("/robots.txt", (_req, res) => {
 app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
-    message: "Shikhai Marketing & CMS API is running",
+    message: "ShikhaiBD Marketing & CMS API is running",
     service: "webbackend.shikhaibd.com",
     health: "/health",
   });

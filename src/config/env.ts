@@ -13,6 +13,7 @@ export const env = {
   IS_PROD: process.env.NODE_ENV === "production",
   PORT: Number(process.env.PORT) || 5001,
   MONGO_URI: process.env.MONGO_URI || "",
+  MONGO_DB_NAME: process.env.MONGO_DB_NAME || "shikhaibd_web",
 
   CORS_ORIGINS: parseCsv(process.env.CORS_ORIGINS, [
     "http://localhost:3000",

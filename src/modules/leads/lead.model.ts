@@ -10,6 +10,7 @@ export interface ILead extends Document {
   source: "demo_form" | "loss_calculator" | "income_calculator" | "coaching_score" | "contact";
   message?: string;
   status: LeadStatus;
+  replies?: Array<{ message: string; sentAt: Date; sentBy: string }>;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -43,6 +44,16 @@ const leadSchema = new Schema<ILead>(
       enum: ["new", "contacted", "demo_scheduled", "converted"],
       default: "new",
       index: true,
+    },
+    replies: {
+      type: [
+        {
+          message: { type: String, required: true },
+          sentAt: { type: Date, default: Date.now },
+          sentBy: { type: String, default: "Admin" },
+        },
+      ],
+      default: [],
     },
   },
   { timestamps: true }

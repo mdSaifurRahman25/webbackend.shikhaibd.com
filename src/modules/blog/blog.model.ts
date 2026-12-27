@@ -25,9 +25,11 @@ export interface IBlogPost extends Document {
   readingTimeMinutes: number;
   sections: IBlogSection[];
   faqs: BlogFaqItem[];
+  status: "draft" | "scheduled" | "published";
   isPublished: boolean;
   noIndex: boolean;
-  publishedAt?: Date;
+  scheduledAt?: Date | null;
+  publishedAt?: Date | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -92,9 +94,16 @@ const blogPostSchema = new Schema<IBlogPost>(
     readingTimeMinutes: { type: Number, default: 6, min: 1 },
     sections: { type: [blogSectionSchema], default: [] },
     faqs: { type: [blogFaqSchema], default: [] },
+    status: {
+      type: String,
+      enum: ["draft", "scheduled", "published"],
+      default: "draft",
+      index: true,
+    },
     isPublished: { type: Boolean, default: false, index: true },
     noIndex: { type: Boolean, default: false },
-    publishedAt: { type: Date },
+    scheduledAt: { type: Date, default: null },
+    publishedAt: { type: Date, default: null },
   },
   { timestamps: true }
 );
